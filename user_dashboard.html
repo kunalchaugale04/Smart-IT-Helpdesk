@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+{% block title %}My Dashboard | Smart IT Helpdesk Management System{% endblock %}
+
+{% block content %}
+<div class="page-header-bar d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div>
+        <h1 class="h4 fw-bold text-dark mb-1">Welcome, {{ current_user.full_name }}</h1>
+        <p class="text-muted mb-0 small">Track your submitted IT support complaints and check administrator updates.</p>
+    </div>
+    <div>
+        <a href="{{ url_for('submit_complaint') }}" class="btn btn-navy">
+            <i class="bi bi-plus-circle me-1"></i>Submit New Complaint
+        </a>
+    </div>
+</div>
+
+<!-- User Statistics Cards -->
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="stat-label mb-1">Total Tickets</div>
+                    <div class="stat-value">{{ stats.total }}</div>
+                </div>
+                <div class="stat-icon"><i class="bi bi-ticket-perforated"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="stat-card stat-pending">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="stat-label mb-1">Pending</div>
+                    <div class="stat-value">{{ stats.pending }}</div>
+                </div>
+                <div class="stat-icon"><i class="bi bi-hourglass-split"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="stat-card stat-progress">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="stat-label mb-1">In Progress</div>
+                    <div class="stat-value">{{ stats.in_progress }}</div>
+                </div>
+                <div class="stat-icon"><i class="bi bi-gear-wide-connected"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="stat-card stat-resolved">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="stat-label mb-1">Resolved</div>
+                    <div class="stat-value">{{ stats.resolved }}</div>
+                </div>
+                <div class="stat-icon"><i class="bi bi-check2-circle"></i></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- User Complaints Table -->
+<div class="helpdesk-card">
+    <div class="card-header d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+        <span><i class="bi bi-list-task me-2"></i>My Submitted Complaints</span>
+        {% if complaints %}
+            <div style="min-width: 230px;">
+                <input
+                    type="search"
+                    class="form-control form-control-sm"
+                    placeholder="Search my complaints..."
+                    data-table-filter="#userComplaintsTable"
+                    aria-label="Search my complaints"
+                >
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="card-body p-0">
+        {% if complaints %}
+            <div class="table-responsive">
+                <table id="userComplaintsTable" class="table table-hover helpdesk-table mb-0">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Submitted On</th>
+                            <th>Last Updated</th>
+                            <th class="text-end">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in complaints %}
+                            <tr data-searchable>
+                                <td class="fw-semibold text-muted">#{{ item.id }}</td>
+                                <td class="fw-semibold text-dark">{{ item.title }}</td>
+                                <td>{{ item.category }}</td>
+                                <td>
+                                    <span class="priority-badge priority-{{ item.priority|lower }}">
+                                        {{ item.priority }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="status-badge status-{{ item.status|lower|replace(' ', '-') }}">
+                                        {{ item.status }}
+                                    </span>
+                                </td>
+                                <td class="small text-muted">{{ item.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                                <td class="small text-muted">{{ item.updated_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                                <td class="text-end">
+                                    <a href="{{ url_for('complaint_details', complaint_id=item.id) }}" class="btn btn-sm btn-outline-navy">
+                                        <i class="bi bi-eye me-1"></i>Details
+                                    </a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <div id="clientFilterEmpty" class="p-4 text-center text-muted d-none">
+                No complaints match your search filter.
+            </div>
+        {% else %}
+            <div class="p-5 text-center">
+                <i class="bi bi-inbox display-5 text-muted d-block mb-3"></i>
+                <h2 class="h5 fw-bold text-dark">No Complaints Submitted Yet</h2>
+                <p class="text-muted mb-3">If you are experiencing an IT issue, submit a new support ticket and our team will assist you.</p>
+                <a href="{{ url_for('submit_complaint') }}" class="btn btn-navy">
+                    <i class="bi bi-plus-circle me-1"></i>Submit Your First Complaint
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

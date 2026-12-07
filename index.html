@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Home | Smart IT Helpdesk Management System{% endblock %}
+
+{% block content %}
+<section class="hero-banner mb-4">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+            <span class="badge bg-light text-dark fw-semibold mb-3">
+                <i class="bi bi-shield-check me-1"></i>Centralized IT Support Portal
+            </span>
+            <h1 class="display-6 fw-bold mb-3">Smart IT Helpdesk Management System</h1>
+            <p class="lead mb-4 text-white-50">
+                Report hardware, software, network, or printer issues in seconds, track real-time ticket progress, and receive prompt support responses from IT administrators.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+                {% if current_user %}
+                    {% if current_user.role == 'admin' %}
+                        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-light text-dark fw-semibold px-4">
+                            <i class="bi bi-speedometer2 me-1"></i>Open Admin Dashboard
+                        </a>
+                        <a href="{{ url_for('manage_complaints') }}" class="btn btn-outline-light px-4">
+                            <i class="bi bi-ticket-detailed me-1"></i>Manage Complaints
+                        </a>
+                    {% else %}
+                        <a href="{{ url_for('user_dashboard') }}" class="btn btn-light text-dark fw-semibold px-4">
+                            <i class="bi bi-grid me-1"></i>Open My Dashboard
+                        </a>
+                        <a href="{{ url_for('submit_complaint') }}" class="btn btn-outline-light px-4">
+                            <i class="bi bi-plus-circle me-1"></i>Submit New Complaint
+                        </a>
+                    {% endif %}
+                {% else %}
+                    <a href="{{ url_for('login') }}" class="btn btn-light text-dark fw-semibold px-4">
+                        <i class="bi bi-box-arrow-in-right me-1"></i>Sign In
+                    </a>
+                    <a href="{{ url_for('register') }}" class="btn btn-outline-light px-4">
+                        <i class="bi bi-person-plus me-1"></i>Create User Account
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+        <div class="col-lg-4 d-none d-lg-block text-center">
+            <div class="p-4 rounded-3" style="background-color: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.18);">
+                <i class="bi bi-laptop display-3 text-white mb-2"></i>
+                <h2 class="h5 fw-semibold mb-1">Fast Issue Resolution</h2>
+                <p class="small text-white-50 mb-0">
+                    Structured ticket categorization, priority routing, and transparent status updates.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="helpdesk-card p-4 h-100">
+            <div class="stat-icon mb-3">
+                <i class="bi bi-pencil-square"></i>
+            </div>
+            <h3 class="h5 fw-bold text-dark">Submit IT Complaints</h3>
+            <p class="text-muted mb-0">
+                Log detailed tickets across Hardware, Software, Network, Printer, and Other categories with clear Low, Medium, or High priority levels.
+            </p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="helpdesk-card p-4 h-100">
+            <div class="stat-icon mb-3">
+                <i class="bi bi-activity"></i>
+            </div>
+            <h3 class="h5 fw-bold text-dark">Real-Time Status Tracking</h3>
+            <p class="text-muted mb-0">
+                Follow every ticket from <strong>Pending</strong> to <strong>In Progress</strong> and <strong>Resolved</strong> while reading official admin notes on your complaint page.
+            </p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="helpdesk-card p-4 h-100">
+            <div class="stat-icon mb-3">
+                <i class="bi bi-shield-lock"></i>
+            </div>
+            <h3 class="h5 fw-bold text-dark">Role-Based Administration</h3>
+            <p class="text-muted mb-0">
+                Dedicated administrator tools to filter complaints by category, priority, or status, respond to users, and monitor helpdesk KPIs.
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

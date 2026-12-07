@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | Smart IT Helpdesk Management System{% endblock %}
+
+{% block content %}
+<div class="page-header-bar d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div>
+        <h1 class="h4 fw-bold text-dark mb-1">Administrator Dashboard</h1>
+        <p class="text-muted mb-0 small">Monitor helpdesk ticket metrics, pending issues, and registered users.</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+        <a href="{{ url_for('manage_complaints') }}" class="btn btn-navy">
+            <i class="bi bi-ticket-detailed me-1"></i>Manage All Complaints
+        </a>
+        <a href="{{ url_for('manage_users') }}" class="btn btn-outline-navy">
+            <i class="bi bi-people me-1"></i>View Registered Users
+        </a>
+    </div>
+</div>
+
+<!-- Admin Statistics Cards -->
+<div class="row row-cols-1 row-cols-sm-2 row-cols-xl-5 g-3 mb-4">
+    <div class="col">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="stat-label mb-1">Total Complaints</div>
+                    <div class="stat-value">{{ stats.total }}</div>
+                </div>
+                <div class="stat-icon"><i class="bi bi-collection"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="stat-card stat-pending">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="stat-label mb-1">Pending</div>
+                    <div class="stat-value">{{ stats.pending }}</div>
+                </div>
+                <div class="stat-icon"><i class="bi bi-hourglass-split"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="stat-card stat-progress">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="stat-label mb-1">In Progress</div>
+                    <div class="stat-value">{{ stats.in_progress }}</div>
+                </div>
+                <div class="stat-icon"><i class="bi bi-tools"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="stat-card stat-resolved">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="stat-label mb-1">Resolved</div>
+                    <div class="stat-value">{{ stats.resolved }}</div>
+                </div>
+                <div class="stat-icon"><i class="bi bi-check-circle"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="stat-card stat-users">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="stat-label mb-1">Registered Users</div>
+                    <div class="stat-value">{{ stats.total_users }}</div>
+                </div>
+                <div class="stat-icon"><i class="bi bi-people"></i></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Complaints Table -->
+<div class="helpdesk-card">
+    <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <span><i class="bi bi-clock-history me-2"></i>Recent Complaints</span>
+        <a href="{{ url_for('manage_complaints') }}" class="btn btn-sm btn-outline-navy">
+            View All &amp; Filter
+        </a>
+    </div>
+    <div class="card-body p-0">
+        {% if recent_complaints %}
+            <div class="table-responsive">
+                <table class="table table-hover helpdesk-table mb-0">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Title</th>
+                            <th>Submitted By</th>
+                            <th>Category</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Submitted On</th>
+                            <th class="text-end">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in recent_complaints %}
+                            <tr>
+                                <td class="fw-semibold text-muted">#{{ item.id }}</td>
+                                <td class="fw-semibold text-dark">{{ item.title }}</td>
+                                <td>
+                                    <div class="fw-semibold text-dark small">{{ item.user_name }}</div>
+                                    <div class="text-muted small">{{ item.user_email }}</div>
+                                </td>
+                                <td>{{ item.category }}</td>
+                                <td>
+                                    <span class="priority-badge priority-{{ item.priority|lower }}">
+                                        {{ item.priority }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="status-badge status-{{ item.status|lower|replace(' ', '-') }}">
+                                        {{ item.status }}
+                                    </span>
+                                </td>
+                                <td class="small text-muted">{{ item.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                                <td class="text-end">
+                                    <a href="{{ url_for('complaint_details', complaint_id=item.id) }}" class="btn btn-sm btn-outline-navy">
+                                        <i class="bi bi-pencil-square me-1"></i>View / Respond
+                                    </a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="p-5 text-center text-muted">
+                <i class="bi bi-inbox display-5 d-block mb-2"></i>
+                No complaints have been submitted yet.
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

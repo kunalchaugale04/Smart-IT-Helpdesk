@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block title %}Complaint #{{ complaint.id }} | Smart IT Helpdesk Management System{% endblock %}
+
+{% block content %}
+<div class="page-header-bar d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-4">
+    <div>
+        <div class="small text-muted fw-semibold">COMPLAINT TICKET #{{ complaint.id }}</div>
+        <h1 class="h4 fw-bold text-dark mb-0">{{ complaint.title }}</h1>
+    </div>
+    <div class="d-flex gap-2">
+        {% if current_user.role == 'admin' %}
+            <a href="{{ url_for('manage_complaints') }}" class="btn btn-outline-navy btn-sm">
+                <i class="bi bi-arrow-left me-1"></i>Back to All Complaints
+            </a>
+        {% else %}
+            <a href="{{ url_for('user_dashboard') }}" class="btn btn-outline-navy btn-sm">
+                <i class="bi bi-arrow-left me-1"></i>Back to My Dashboard
+            </a>
+        {% endif %}
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Main Ticket Information -->
+    <div class="{% if current_user.role == 'admin' %}col-lg-8{% else %}col-12{% endif %}">
+        <div class="helpdesk-card mb-4">
+            <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <span><i class="bi bi-file-earmark-text me-2"></i>Complaint Details</span>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="priority-badge priority-{{ complaint.priority|lower }}">
+                        Priority: {{ complaint.priority }}
+                    </span>
+                    <span class="status-badge status-{{ complaint.status|lower|replace(' ', '-') }}">
+                        {{ complaint.status }}
+                    </span>
+                </div>
+            </div>
+            <div class="card-body p-4">
+                <div class="row g-3 mb-4">
+                    <div class="col-sm-4">
+                        <div class="detail-box h-100">
+                            <div class="small text-muted fw-semibold mb-1">Category</div>
+                            <div class="fw-bold text-dark">{{ complaint.category }}</div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="detail-box h-100">
+                            <div class="small text-muted fw-semibold mb-1">Submitted On</div>
+                            <div class="fw-semibold text-dark">{{ complaint.created_at.strftime('%Y-%m-%d %H:%M') }}</div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="detail-box h-100">
+                            <div class="small text-muted fw-semibold mb-1">Last Updated</div>
+                            <div class="fw-semibold text-dark">{{ complaint.updated_at.strftime('%Y-%m-%d %H:%M') }}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 class="h6 fw-bold text-dark mb-2">Issue Description</h2>
+                <div class="detail-box mb-4" style="white-space: pre-line;">{{ complaint.description }}</div>
+
+                <h2 class="h6 fw-bold text-dark mb-2">Administrator Response</h2>
+                {% if complaint.admin_response %}
+                    <div class="admin-response-box" style="white-space: pre-line;">{{ complaint.admin_response }}</div>
+                {% else %}
+                    <div class="detail-box text-muted fst-italic">
+                        No administrator response has been added yet.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Sidebar: Submitter Info & Status Update Form -->
+    {% if current_user.role == 'admin' %}
+        <div class="col-lg-4">
+            <div class="helpdesk-card mb-4">
+                <div class="card-header">
+                    <i class="bi bi-person-badge me-2"></i>Submitted By
+                </div>
+                <div class="card-body p-4">
+                    <div class="mb-3">
+                        <div class="small text-muted fw-semibold">Full Name</div>
+                        <div class="fw-bold text-dark">{{ complaint.user_name }}</div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="small text-muted fw-semibold">Email Address</div>
+                        <div class="text-dark">{{ complaint.user_email }}</div>
+                    </div>
+                    <div>
+                        <div class="small text-muted fw-semibold">Account Registered</div>
+                        <div class="text-muted small">{{ complaint.user_created_at.strftime('%Y-%m-%d %H:%M') }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="helpdesk-card">
+                <div class="card-header">
+                    <i class="bi bi-sliders me-2"></i>Update Status &amp; Response
+                </div>
+                <div class="card-body p-4">
+                    <form method="POST" action="{{ url_for('complaint_details', complaint_id=complaint.id) }}" class="needs-validation" novalidate>
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                        <div class="mb-3">
+                            <label for="status" class="form-label fw-semibold">Complaint Status</label>
+                            <select class="form-select" id="status" name="status" required>
+                                {% for st in allowed_statuses %}
+                                    <option value="{{ st }}" {% if complaint.status == st %}selected{% endif %}>{{ st }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="admin_response" class="form-label fw-semibold">Admin Response</label>
+                            <textarea
+                                class="form-control"
+                                id="admin_response"
+                                name="admin_response"
+                                rows="5"
+                                maxlength="5000"
+                                placeholder="Write troubleshooting notes or resolution details for the user..."
+                                data-char-count="responseCounter"
+                            >{{ complaint.admin_response or '' }}</textarea>
+                            <div class="text-end mt-1">
+                                <span id="responseCounter" class="form-text">0 / 5000 characters</span>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-navy w-100">
+                            <i class="bi bi-save me-1"></i>Save Update
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

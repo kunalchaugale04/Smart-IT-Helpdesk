@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}{{ error_code }} - {{ error_title }} | Smart IT Helpdesk{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-5">
+    <div class="col-lg-7">
+        <div class="helpdesk-card p-4 p-md-5 text-center">
+            <div class="mb-3">
+                <span class="stat-icon mx-auto" style="width: 64px; height: 64px; font-size: 1.85rem;">
+                    <i class="bi {% if error_code == 503 %}bi-database-exclamation{% elif error_code == 403 %}bi-shield-lock{% elif error_code == 404 %}bi-search{% else %}bi-exclamation-triangle{% endif %}"></i>
+                </span>
+            </div>
+            <h1 class="h3 fw-bold text-dark mb-2">{{ error_code }} &mdash; {{ error_title }}</h1>
+            <p class="text-muted mb-4">{{ error_message }}</p>
+
+            {% if error_code == 503 %}
+                <div class="detail-box text-start mb-4 small">
+                    <div class="fw-semibold mb-1 text-dark">Quick Troubleshooting Steps:</div>
+                    <ul class="mb-0 ps-3 text-muted">
+                        <li>Open <strong>XAMPP Control Panel</strong> and verify <strong>MySQL</strong> is running (green status).</li>
+                        <li>Verify <code>smart_helpdesk</code> exists in <strong>phpMyAdmin</strong> and <code>schema.sql</code> was imported.</li>
+                        <li>Check <code>DB_HOST</code>, <code>DB_PORT</code>, <code>DB_USER</code>, and <code>DB_PASSWORD</code> in <code>config.py</code>.</li>
+                    </ul>
+                </div>
+            {% endif %}
+
+            <div class="d-flex justify-content-center gap-2 flex-wrap">
+                {% if current_user %}
+                    {% if current_user.role == 'admin' %}
+                        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-navy">
+                            <i class="bi bi-speedometer2 me-1"></i>Go to Admin Dashboard
+                        </a>
+                    {% else %}
+                        <a href="{{ url_for('user_dashboard') }}" class="btn btn-navy">
+                            <i class="bi bi-grid me-1"></i>Go to My Dashboard
+                        </a>
+                    {% endif %}
+                {% else %}
+                    <a href="{{ url_for('index') }}" class="btn btn-navy">
+                        <i class="bi bi-house-door me-1"></i>Back to Home
+                    </a>
+                    <a href="{{ url_for('login') }}" class="btn btn-outline-navy">
+                        <i class="bi bi-box-arrow-in-right me-1"></i>Login
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

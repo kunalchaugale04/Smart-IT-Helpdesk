@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Registered Users | Smart IT Helpdesk Management System{% endblock %}
+
+{% block content %}
+<div class="page-header-bar d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div>
+        <h1 class="h4 fw-bold text-dark mb-1">Registered Users</h1>
+        <p class="text-muted mb-0 small">Directory of registered accounts and their submitted complaint counts.</p>
+    </div>
+    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-navy btn-sm">
+        <i class="bi bi-arrow-left me-1"></i>Back to Admin Dashboard
+    </a>
+</div>
+
+<div class="helpdesk-card">
+    <div class="card-header d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+        <span><i class="bi bi-people me-2"></i>All Accounts ({{ users|length }})</span>
+        {% if users %}
+            <div style="min-width: 240px;">
+                <input
+                    type="search"
+                    class="form-control form-control-sm"
+                    placeholder="Search users by name or email..."
+                    data-table-filter="#usersTable"
+                    aria-label="Search registered users"
+                >
+            </div>
+        {% endif %}
+    </div>
+    <div class="card-body p-0">
+        {% if users %}
+            <div class="table-responsive">
+                <table id="usersTable" class="table table-hover helpdesk-table mb-0">
+                    <thead>
+                        <tr>
+                            <th>User ID</th>
+                            <th>Full Name</th>
+                            <th>Email Address</th>
+                            <th>Role</th>
+                            <th>Total Complaints</th>
+                            <th>Registered On</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for user in users %}
+                            <tr data-searchable>
+                                <td class="fw-semibold text-muted">#{{ user.id }}</td>
+                                <td class="fw-semibold text-dark">{{ user.full_name }}</td>
+                                <td>{{ user.email }}</td>
+                                <td>
+                                    <span class="role-badge role-{{ user.role }}">
+                                        {{ user.role|upper }}
+                                    </span>
+                                </td>
+                                <td class="fw-semibold">{{ user.complaint_count }}</td>
+                                <td class="small text-muted">{{ user.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <div id="clientFilterEmpty" class="p-4 text-center text-muted d-none">
+                No registered users match your search filter.
+            </div>
+        {% else %}
+            <div class="p-5 text-center text-muted">
+                <i class="bi bi-person-x display-5 d-block mb-2"></i>
+                No users found in the database.
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

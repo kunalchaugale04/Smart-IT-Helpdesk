@@ -1,0 +1,288 @@
+/* Smart IT Helpdesk Management System - Clean White & Dark Blue Theme */
+
+:root {
+    --navy-950: #091a34;
+    --navy-900: #0d2547;
+    --navy-800: #15396b;
+    --navy-700: #1e4e8c;
+    --navy-100: #e8f0fb;
+    --bg-page: #f4f7fc;
+    --surface: #ffffff;
+    --border-subtle: #dde5f0;
+    --text-main: #1b2a41;
+    --text-muted: #5c6b82;
+}
+
+body {
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Navbar */
+.helpdesk-navbar {
+    background-color: var(--navy-900);
+    border-bottom: 3px solid var(--navy-700);
+}
+
+.helpdesk-navbar .navbar-brand {
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    color: #ffffff;
+}
+
+.helpdesk-navbar .nav-link {
+    color: rgba(255, 255, 255, 0.86);
+    font-weight: 500;
+    padding: 0.5rem 0.85rem;
+    border-radius: 0.375rem;
+}
+
+.helpdesk-navbar .nav-link:hover,
+.helpdesk-navbar .nav-link.active {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.nav-logout-btn {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    font-weight: 500;
+}
+
+.nav-logout-btn:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.24);
+}
+
+/* Hero / Page Header */
+.hero-banner {
+    background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-700) 100%);
+    color: #ffffff;
+    border-radius: 0.75rem;
+    padding: 2.5rem;
+}
+
+.page-header-bar {
+    background-color: var(--surface);
+    border: 1px solid var(--border-subtle);
+    border-left: 4px solid var(--navy-900);
+    border-radius: 0.5rem;
+    padding: 1.25rem 1.5rem;
+}
+
+/* Cards */
+.helpdesk-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.65rem;
+    box-shadow: 0 2px 10px rgba(13, 37, 71, 0.05);
+}
+
+.helpdesk-card .card-header {
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--border-subtle);
+    font-weight: 600;
+    color: var(--navy-900);
+    padding: 0.95rem 1.25rem;
+}
+
+.stat-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border-subtle);
+    border-top: 4px solid var(--navy-900);
+    border-radius: 0.65rem;
+    box-shadow: 0 2px 8px rgba(13, 37, 71, 0.05);
+    padding: 1.2rem 1.25rem;
+    height: 100%;
+}
+
+.stat-card.stat-pending {
+    border-top-color: #d97706;
+}
+
+.stat-card.stat-progress {
+    border-top-color: #0284c7;
+}
+
+.stat-card.stat-resolved {
+    border-top-color: #15803d;
+}
+
+.stat-card.stat-users {
+    border-top-color: var(--navy-700);
+}
+
+.stat-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 0.5rem;
+    background-color: var(--navy-100);
+    color: var(--navy-900);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+}
+
+.stat-value {
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: var(--navy-900);
+    line-height: 1.15;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+/* Primary Buttons */
+.btn-navy {
+    background-color: var(--navy-900);
+    border-color: var(--navy-900);
+    color: #ffffff;
+    font-weight: 500;
+}
+
+.btn-navy:hover,
+.btn-navy:focus {
+    background-color: var(--navy-800);
+    border-color: var(--navy-800);
+    color: #ffffff;
+}
+
+.btn-outline-navy {
+    color: var(--navy-900);
+    border-color: var(--navy-900);
+    font-weight: 500;
+}
+
+.btn-outline-navy:hover,
+.btn-outline-navy:focus {
+    background-color: var(--navy-900);
+    border-color: var(--navy-900);
+    color: #ffffff;
+}
+
+/* Tables */
+.helpdesk-table thead th {
+    background-color: #f8fafd;
+    color: var(--navy-900);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    border-bottom: 2px solid var(--border-subtle);
+    white-space: nowrap;
+}
+
+.helpdesk-table tbody td {
+    vertical-align: middle;
+    border-color: #edf2f8;
+}
+
+/* Status and Priority Badges */
+.status-badge,
+.priority-badge,
+.role-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.32rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-pending {
+    background-color: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fcd34d;
+}
+
+.status-in-progress {
+    background-color: #e0f2fe;
+    color: #075985;
+    border: 1px solid #7dd3fc;
+}
+
+.status-resolved {
+    background-color: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+}
+
+.priority-low {
+    background-color: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+}
+
+.priority-medium {
+    background-color: #ffedd5;
+    color: #9a3412;
+    border: 1px solid #fdba74;
+}
+
+.priority-high {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+}
+
+.role-admin {
+    background-color: var(--navy-900);
+    color: #ffffff;
+}
+
+.role-user {
+    background-color: var(--navy-100);
+    color: var(--navy-900);
+    border: 1px solid #c6daf7;
+}
+
+/* Auth Card */
+.auth-card {
+    max-width: 470px;
+    margin: 0 auto;
+}
+
+/* Detail Metadata Boxes */
+.detail-box {
+    background-color: #f8fafd;
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.5rem;
+    padding: 1rem;
+}
+
+.admin-response-box {
+    background-color: #f0f6ff;
+    border: 1px solid #c5daf8;
+    border-left: 4px solid var(--navy-700);
+    border-radius: 0.5rem;
+    padding: 1rem 1.15rem;
+}
+
+/* Footer */
+.helpdesk-footer {
+    background-color: var(--surface);
+    border-top: 1px solid var(--border-subtle);
+    color: var(--text-muted);
+    font-size: 0.875rem;
+}
+
+@media (max-width: 767.98px) {
+    .hero-banner {
+        padding: 1.5rem;
+    }
+
+    .stat-value {
+        font-size: 1.5rem;
+    }
+}

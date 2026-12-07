@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block title %}Register | Smart IT Helpdesk Management System{% endblock %}
+
+{% block content %}
+<div class="py-3 py-md-4">
+    <div class="auth-card helpdesk-card">
+        <div class="card-header d-flex align-items-center gap-2">
+            <i class="bi bi-person-plus fs-5"></i>
+            <span>Create User Account</span>
+        </div>
+        <div class="card-body p-4">
+            <p class="text-muted small mb-4">
+                Register for a standard user account to submit IT support complaints and track resolution progress.
+            </p>
+
+            <form id="registerForm" method="POST" action="{{ url_for('register') }}" class="needs-validation" novalidate>
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <div class="mb-3">
+                    <label for="full_name" class="form-label fw-semibold">Full Name</label>
+                    <input
+                        type="text"
+                        class="form-control"
+                        id="full_name"
+                        name="full_name"
+                        value="{{ form_data.full_name or '' }}"
+                        placeholder="e.g. Aarav Patel"
+                        minlength="2"
+                        maxlength="100"
+                        required
+                        autocomplete="name"
+                    >
+                    <div class="invalid-feedback">Please enter your full name (2 to 100 characters).</div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="email" class="form-label fw-semibold">Email Address</label>
+                    <input
+                        type="email"
+                        class="form-control"
+                        id="email"
+                        name="email"
+                        value="{{ form_data.email or '' }}"
+                        placeholder="you@example.com"
+                        maxlength="150"
+                        required
+                        autocomplete="email"
+                    >
+                    <div class="invalid-feedback">Please enter a valid email address.</div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="password" class="form-label fw-semibold">Password</label>
+                    <div class="input-group">
+                        <input
+                            type="password"
+                            class="form-control"
+                            id="password"
+                            name="password"
+                            placeholder="Minimum 8 characters"
+                            minlength="8"
+                            maxlength="128"
+                            required
+                            autocomplete="new-password"
+                        >
+                        <button
+                            class="btn btn-outline-secondary"
+                            type="button"
+                            data-toggle-password="password"
+                            aria-label="Show password"
+                        >
+                            <i class="bi bi-eye"></i>
+                        </button>
+                        <div class="invalid-feedback">Password must be at least 8 characters long.</div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label for="confirm_password" class="form-label fw-semibold">Confirm Password</label>
+                    <div class="input-group">
+                        <input
+                            type="password"
+                            class="form-control"
+                            id="confirm_password"
+                            name="confirm_password"
+                            placeholder="Re-enter your password"
+                            minlength="8"
+                            maxlength="128"
+                            required
+                            autocomplete="new-password"
+                        >
+                        <button
+                            class="btn btn-outline-secondary"
+                            type="button"
+                            data-toggle-password="confirm_password"
+                            aria-label="Show password"
+                        >
+                            <i class="bi bi-eye"></i>
+                        </button>
+                        <div class="invalid-feedback">Passwords must match.</div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-navy w-100 py-2">
+                    <i class="bi bi-check2-circle me-1"></i>Register Account
+                </button>
+            </form>
+
+            <hr class="my-4">
+            <p class="text-center small text-muted mb-0">
+                Already have an account?
+                <a href="{{ url_for('login') }}" class="fw-semibold text-decoration-none">Sign in here</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

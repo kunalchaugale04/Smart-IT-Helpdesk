@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Submit Complaint | Smart IT Helpdesk Management System{% endblock %}
+
+{% block content %}
+<div class="page-header-bar d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-4">
+    <div>
+        <h1 class="h4 fw-bold text-dark mb-1">Submit New IT Complaint</h1>
+        <p class="text-muted mb-0 small">Provide clear details so IT support can diagnose and resolve your issue quickly.</p>
+    </div>
+    <a href="{{ url_for('user_dashboard') }}" class="btn btn-outline-navy btn-sm">
+        <i class="bi bi-arrow-left me-1"></i>Back to My Dashboard
+    </a>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="helpdesk-card">
+            <div class="card-header">
+                <i class="bi bi-pencil-square me-2"></i>Complaint Ticket Details
+            </div>
+            <div class="card-body p-4">
+                <form method="POST" action="{{ url_for('submit_complaint') }}" class="needs-validation" novalidate>
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                    <div class="mb-3">
+                        <label for="title" class="form-label fw-semibold">Complaint Title</label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="title"
+                            name="title"
+                            value="{{ form_data.title or '' }}"
+                            placeholder="e.g. Wi-Fi keeps disconnecting in Lab 2"
+                            minlength="5"
+                            maxlength="200"
+                            required
+                        >
+                        <div class="form-text">Summarize the problem in 5 to 200 characters.</div>
+                        <div class="invalid-feedback">Please enter a complaint title (5 to 200 characters).</div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label for="category" class="form-label fw-semibold">Category</label>
+                            <select class="form-select" id="category" name="category" required>
+                                <option value="" disabled {% if not form_data.category %}selected{% endif %}>Select category...</option>
+                                {% for cat in allowed_categories %}
+                                    <option value="{{ cat }}" {% if form_data.category == cat %}selected{% endif %}>{{ cat }}</option>
+                                {% endfor %}
+                            </select>
+                            <div class="invalid-feedback">Please select a complaint category.</div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="priority" class="form-label fw-semibold">Priority Level</label>
+                            <select class="form-select" id="priority" name="priority" required>
+                                {% for prio in allowed_priorities %}
+                                    <option value="{{ prio }}" {% if form_data.priority == prio %}selected{% endif %}>{{ prio }}</option>
+                                {% endfor %}
+                            </select>
+                            <div class="invalid-feedback">Please select a priority level.</div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="description" class="form-label fw-semibold">Detailed Description</label>
+                        <textarea
+                            class="form-control"
+                            id="description"
+                            name="description"
+                            rows="6"
+                            placeholder="Describe what happened, any error messages, device/room number, and steps already tried..."
+                            minlength="10"
+                            maxlength="5000"
+                            data-char-count="descriptionCounter"
+                            required
+                        >{{ form_data.description or '' }}</textarea>
+                        <div class="d-flex justify-content-between mt-1">
+                            <span class="form-text">Minimum 10 characters.</span>
+                            <span id="descriptionCounter" class="form-text">0 / 5000 characters</span>
+                        </div>
+                        <div class="invalid-feedback">Please provide a description (at least 10 characters).</div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <a href="{{ url_for('user_dashboard') }}" class="btn btn-outline-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-navy px-4">
+                            <i class="bi bi-send me-1"></i>Submit Complaint
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
